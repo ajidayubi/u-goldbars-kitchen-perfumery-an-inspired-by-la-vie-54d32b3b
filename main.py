@@ -49,6 +49,11 @@ Patch test: dab a little inside your elbow, wait 24 hours; do not wear it if red
 # Gate: UTF-8 text of 1-800 characters, not only whitespace. The
 # trailing newline written below counts, so keep the whole file in.
 assert ENTRY.strip() and 1 <= len(ENTRY) + 1 <= 800, len(ENTRY)
+# Every public note must be worked, and the patch test must close it.
+for note in ("blackcurrant", "pear", "iris", "jasmine", "orange-blossom",
+             "praline", "vanilla", "patchouli", "tonka-bean"):
+    assert note in ENTRY, note
+assert ENTRY.rstrip().endswith("itching appears.")
 
 
 def main() -> None:
